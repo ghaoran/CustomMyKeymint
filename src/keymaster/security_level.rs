@@ -920,7 +920,7 @@ impl KeystoreSecurityLevel {
                     )
                     .context(ks_err!(
                         "While generating with a user-generated \
-                      attestation key, parameter tags: {:?}.",
+                      attestation key, params: {:?}.",
                         log_security_safe_params(&params)
                     ))
                     .map(|(result, _)| result);
@@ -930,7 +930,7 @@ impl KeystoreSecurityLevel {
                 .generate_key_and_retry_on_att_id_mismatch(&keymint, &params, None)
                 .context(ks_err!(
                     "While generating without a provided \
-                 attestation key and parameter tags: {:?}.",
+                 attestation key and params: {:?}.",
                     log_security_safe_params(&params)
                 )),
         }
@@ -1037,8 +1037,8 @@ impl KeystoreSecurityLevel {
             } => blob,
             _ => {
                 return Err(error::Error::Km(ErrorCode::INVALID_ARGUMENT)).context(ks_err!(
-                    "Alias and blob must be specified and domain must be APP or SELINUX. domain={:?} alias_present={} blob_present={}",
-                    key.domain, key.alias.is_some(), key.blob.is_some()
+                    "Alias and blob must be specified and domain must be APP or SELINUX. {:?}",
+                    key
                 ));
             }
         };

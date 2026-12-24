@@ -59,10 +59,19 @@ pub(super) unsafe fn register_operation_target_from_reply(
 }
 
 fn invalid_operation_handle_reply() -> anyhow::Result<parcel::OwnedReply> {
-    build_service_specific_reply(
+    // keystore2 answers a finalized operation from
+    // `KeystoreOperation::with_locked_operation` with an anyhow context, so the
+    // service-specific status always carries a message. A bare status with an
+    // empty message reveals the synthetic operation carrier.
+    let status = Status::new_service_specific_error(
         crate::android::hardware::security::keymint::ErrorCode::ErrorCode::INVALID_OPERATION_HANDLE
             .0,
-    )
+        Some(
+            "system/security/keystore2/src/operation.rs:858 KeystoreOperation::with_locked_operation\n\nCaused by:\n    Error::Km(INVALID_OPERATION_HANDLE)"
+                .to_owned(),
+        ),
+    );
+    parcel::build_status_reply(&status)
 }
 
 pub(in crate::hook::rewrite) fn build_no_carrier_create_operation_reply(

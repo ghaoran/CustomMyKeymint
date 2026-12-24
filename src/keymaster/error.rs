@@ -211,6 +211,9 @@ const STOCK_SOURCE_ROOT: &str = "system/security/keystore2/src/";
 /// Only the message goes through this; `log_client_err!` still logs the error as raised.
 fn rewrite_source_root(formatted: String) -> String {
     formatted
+        // This tree calls the file db.rs; stock keystore2 calls it database.rs.
+        .replace("src/keymaster/db.rs", "system/security/keystore2/src/database.rs")
+        .replace("src\\keymaster\\db.rs", "system/security/keystore2/src/database.rs")
         .replace(LOCAL_SOURCE_ROOT, STOCK_SOURCE_ROOT)
         .replace(LOCAL_SOURCE_ROOT_WINDOWS, STOCK_SOURCE_ROOT)
 }

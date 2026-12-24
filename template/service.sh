@@ -111,8 +111,9 @@ if [ -n "$RESETPROP_BIN" ]; then
   check_reset_prop "ro.boot.realme.lockstate" "1"
   check_reset_prop "ro.crypto.state" "encrypted"
 
-  # Hide adb debugging traces.
-  "$RESETPROP_BIN" "sys.usb.adb.disabled" " "
+  # Hide adb debugging traces. Use a normal boolean value rather than a
+  # whitespace-only one, which is a resetprop fingerprint.
+  "$RESETPROP_BIN" "sys.usb.adb.disabled" "1"
   # Hide recovery boot mode.
   contains_reset_prop "ro.bootmode" "recovery" "unknown"
   contains_reset_prop "ro.boot.bootmode" "recovery" "unknown"

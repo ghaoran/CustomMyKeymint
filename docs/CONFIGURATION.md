@@ -559,9 +559,9 @@ log_level = "debug"
 force_skip_system_biometric_hat_verification = true
 # Extra random wait per software TA call: inclusive [minimum, maximum] in ms.
 # These defaults also apply when fields are absent; [0, 0] disables a category.
-ta_operation_delay_ms = [9, 21]
-ta_generation_delay_ms = [6, 16]
-ta_control_delay_ms = [1, 4]
+ta_operation_delay_ms = [0, 0]
+ta_generation_delay_ms = [0, 0]
+ta_control_delay_ms = [0, 0]
 # Retire dedicated ATTEST_KEY entries bound to a previous keybox identity.
 retire_stale_keybox_bound_keys = true
 # Hide StrongBox from Android's system feature list (applies after a userspace
@@ -681,9 +681,9 @@ calls to its software TA:
 
 | Field | Default range (ms) | Covered TA calls |
 | --- | --- | --- |
-| `ta_operation_delay_ms` | `[9, 21]` | `begin`, `updateAad`, `update`, `finish`, `abort`, `getKeyCharacteristics` |
-| `ta_generation_delay_ms` | `[6, 16]` | `generateKey`, `importKey`, `importWrappedKey`, `upgradeKey`, `convertStorageKeyToEphemeral` |
-| `ta_control_delay_ms` | `[1, 4]` | `getHardwareInfo`, `addRngEntropy`, `deleteKey`, `deleteAllKeys`, `destroyAttestationIds`, `earlyBootEnded`, `getRootOfTrustChallenge`, `getRootOfTrust`, `sendRootOfTrust`, `setAdditionalAttestationInfo` |
+| `ta_operation_delay_ms` | `[0, 0]` | `begin`, `updateAad`, `update`, `finish`, `abort`, `getKeyCharacteristics` |
+| `ta_generation_delay_ms` | `[0, 0]` | `generateKey`, `importKey`, `importWrappedKey`, `upgradeKey`, `convertStorageKeyToEphemeral` |
+| `ta_control_delay_ms` | `[0, 0]` | `getHardwareInfo`, `addRngEntropy`, `deleteKey`, `deleteAllKeys`, `destroyAttestationIds`, `earlyBootEnded`, `getRootOfTrustChallenge`, `getRootOfTrust`, `sendRootOfTrust`, `setAdditionalAttestationInfo` |
 
 Each value must be an array of exactly two integers, `[minimum, maximum]`,
 with `0 <= minimum <= maximum <= 250`. Both endpoints are milliseconds and
@@ -717,7 +717,7 @@ These waits are independent of the fixed
 [`operation_start_delay_ms`](#operation_start_delay_ms) settings in
 `injector.toml`. An applicable nonzero injector delay is added as well. For
 example, `operation_start_delay_ms = 12` plus the default TA operation range
-adds a 12 ms wait before the RPC and a separately sampled 9-21 ms wait before
+adds a 12 ms wait before the RPC and a separately sampled TA operation wait before
 the TA `begin` call. Set both injector delays to `0` if only the TA ranges are
 wanted. Changing software timing does not provide hardware security, constrain
 total calls to a hardware timing interval, or guarantee a detector result.
